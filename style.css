@@ -1,35 +1,128 @@
-html{
+/* ==========================================================================
+   CẤU HÌNH CƠ BẢN & MẶC ĐỊNH (DI ĐỘNG - MOBILE FIRST)
+   ========================================================================== */
+html {
     scroll-behavior: smooth;
 }
+
 body {
     background-color: #dedede;
     padding: 5px;
     margin: 15px;
     font-size: 25px;
-    font-family:Arial, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 h1 {
     text-align: center;
-    font-family:Arial, sans-serif;
+    font-family: Arial, sans-serif;
     font-size: 1.95em;
 }
 
-h2{
-    text-align:center;
-  }
+h2 {
+    text-align: center;
+}
 
-li{
+li {
     margin-top: 20px;
 }
 
-img{
+/* Định dạng hình ảnh mặc định ở di động */
+img {
     border: 5px solid blue;
     border-radius: 35px;
     width: 100%;
-  }
+    display: block; /* Tránh khoảng trống thừa dưới chân ảnh */
+}
 
-.label{
+/* Định dạng phần chú thích chữ dưới ảnh */
+figcaption {
     text-align: center;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 5px;
+}
+
+/* YÊU CẦU 4: Thiết lập lưới 1 cột với khoảng cách 10px cho thiết bị di động */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+
+/* ==========================================================================
+   YÊU CẦU 5: CHẾ ĐỘ XEM TRÊN MÁY TÍNH BẢNG (KÍCH HOẠT Ở 772PX)
+   ========================================================================== */
+@media (min-width: 772px) {
+    .grid {
+        /* Chỉ thay đổi số cột, không lặp lại display: grid không cần thiết */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Yêu cầu 5b: Đặt bán kính đường viền trên các hình để tạo hình tròn */
+    .grid img {
+        border-radius: 50%;
+        aspect-ratio: 1 / 1; /* Giúp ảnh tròn đều hoàn hảo */
+        object-fit: cover;   /* Giữ ảnh không bị bóp méo khi thu về tỉ lệ 1:1 */
+    }
+
+    /* Yêu cầu 5c: Đặt hình cuối cùng (Indigo) để chiếm cả hai cột */
+    .grid .item-last {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================================================
+   YÊU CẦU 6: CHẾ ĐỘ XEM TRÊN MÀN HÌNH LỚN (KÍCH HOẠT Ở 992PX)
+   ========================================================================== */
+@media (min-width: 992px) {
+    /* Khôi phục hình ảnh cuối cùng về bình thường (không chiếm 2 cột nữa) */
+    .grid .item-last {
+        grid-column: auto;
+    }
+
+    /* Yêu cầu 6a: Đặt mỗi hình thứ ba (Red) để chiếm cả hai cột */
+    .grid .item-third {
+        grid-column: span 2;
+    }
+
+    /* Yêu cầu 6b: Loại bỏ bán kính đường viền khỏi TẤT CẢ các hình */
+    /* LƯU Ý: Đảm bảo KHÔNG sử dụng chiều rộng tối đa (max-width) ở đây !! */
+    .grid img {
+        border-radius: 0;
+        aspect-ratio: auto; /* Khôi phục lại tỷ lệ ảnh gốc */
+    }
+}
+
+
+/* ==========================================================================
+   YÊU CẦU 7: TRUY VẤN PHƯƠNG TIỆN GIẢM CHUYỂN ĐỘNG
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        /* Yêu cầu 7a: Xóa hành vi cuộn mượt */
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==========================================================================
+   YÊU CẦU 8: TRUY VẤN PHƯƠNG TIỆN CHO BẢNG MÀU TỐI (DARK MODE)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+    /* Yêu cầu 8a: Thay đổi màu nền của các hình (ở đây áp dụng cho toàn bộ vùng body/main) thành màu tối */
+    body {
+        background-color: #121212;
+    }
+
+    /* Yêu cầu 8b: Thay đổi màu phông chữ thành màu nhạt hơn (màu vàng) */
+    body, h1, h2, figcaption, a {
+        color: #ffeb3b; 
+    }
+
+    /* Yêu cầu 8c: Thay đổi màu đường viền của các hình thành màu đen */
+    img {
+        border-color: #000000;
+    }
 }
